@@ -7,12 +7,21 @@ import {
   MAX_EXTRA_BLANK_ROWS,
   MAX_PET_NAME_LENGTH,
   MAX_STORED_MEDICATIONS,
+  MAX_STORED_PERIODS,
   TOTAL_DAYS_OPTIONS,
 } from '@/core/constants';
 import { getTodayISO, isValidISODate } from '@/core/dates';
 import { createId } from '@/core/id';
+import { isPristineSheet } from '@/core/sheet-reducer';
 import { pruneCheckedBoxes, sanitizeDraft } from '@/core/medications';
-import type { Category, Duration, Medication, SheetState, Timing } from '@/core/types';
+import type {
+  Category,
+  Duration,
+  Medication,
+  PeriodSnapshot,
+  SheetState,
+  Timing,
+} from '@/core/types';
 import { CATEGORIES, TIMINGS, UNTIL_FINISHED } from '@/core/types';
 
 export const STORAGE_KEY = 'patimed:sheet:v3';
@@ -35,7 +44,7 @@ const LEGACY_TIMINGS: Record<string, Timing> = {
 
 const LEGACY_UNTIL_FINISHED = 'bitene_kadar';
 
-type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
+type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -91,7 +100,7 @@ function toCheckedBoxes(raw: unknown): Record<string, true> {
   return checked;
 }
 
-function toSheetState(raw: unknown): SheetState | null {
+function toPeriodSnapshot(raw: unknown): PeriodSnapshot | null {
   if (!isRecord(raw)) return null;
   const totalDays = Number(raw.totalDays);
   const extraBlankRows = Number(raw.extraBlankRows);
@@ -100,7 +109,6 @@ function toSheetState(raw: unknown): SheetState | null {
     : DEFAULT_TOTAL_DAYS;
   const medications = toMedications(raw.medications);
   return {
-    petName: typeof raw.petName === 'string' ? raw.petName.slice(0, MAX_PET_NAME_LENGTH) : '',
     startDate: isValidISODate(raw.startDate) ? raw.startDate : getTodayISO(),
     totalDays: validTotalDays,
     medications,
@@ -110,6 +118,22 @@ function toSheetState(raw: unknown): SheetState | null {
       Number.isInteger(extraBlankRows) && extraBlankRows >= 0
         ? Math.min(extraBlankRows, MAX_EXTRA_BLANK_ROWS)
         : 0,
+  };
+}
+
+function toPeriods(raw: unknown): PeriodSnapshot[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((item) => toPeriodSnapshot(item) ?? []);
+}
+
+function toSheetState(raw: unknown): SheetState | null {
+  const current = toPeriodSnapshot(raw);
+  if (!current || !isRecord(raw)) return null;
+  return {
+    ...current,
+    petName: typeof raw.petName === 'string' ? raw.petName.slice(0, MAX_PET_NAME_LENGTH) : '',
+    pastPeriods: toPeriods(raw.pastPeriods).slice(-MAX_STORED_PERIODS),
+    futurePeriods: toPeriods(raw.futurePeriods).slice(0, MAX_STORED_PERIODS),
   };
 }
 
@@ -136,8 +160,23 @@ export function loadSheet(storage: StorageLike | null = getDefaultStorage()): Sh
   }
 }
 
+export function clearSavedSheet(storage: StorageLike | null = getDefaultStorage()) {
+  if (!storage) return;
+  for (const key of [STORAGE_KEY, LEGACY_STORAGE_KEY]) {
+    try {
+      storage.removeItem(key);
+    } catch (error) {
+      console.error('Failed to clear saved sheet:', error);
+    }
+  }
+}
+
 export function saveSheet(state: SheetState, storage: StorageLike | null = getDefaultStorage()) {
   if (!storage) return;
+  if (isPristineSheet(state)) {
+    clearSavedSheet(storage);
+    return;
+  }
   try {
     const serialized = JSON.stringify(state);
     if (storage.getItem(STORAGE_KEY) === serialized) return;

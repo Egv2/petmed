@@ -8,7 +8,8 @@ export interface AnalysisDefaults {
   dose: string;
 }
 
-export type AnalysisErrorCode = 'imageNeedsAi';
+export type AnalysisErrorCode =
+  'imageNeedsAi' | 'aiUnavailable' | 'aiRateLimited' | 'aiInvalidResponse' | 'aiRejected';
 
 export class AnalysisError extends Error {
   readonly code: AnalysisErrorCode;

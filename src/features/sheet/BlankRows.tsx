@@ -31,7 +31,7 @@ export function BlankRows({ count, days, followsMedications }: BlankRowsProps) {
       <tr className={cx(index === 0 && followsMedications && 'border-t-2 border-t-ink')}>
         <td
           rowSpan={2}
-          className="category-cell border border-ink px-2 py-2 text-left text-[11px] italic text-ink-faint bg-field"
+          className="category-cell border border-ink px-2 py-2 text-left text-[11px] italic text-ink-faint bg-spark-soft"
         >
           {t('sheet.extraTreatment')}
         </td>

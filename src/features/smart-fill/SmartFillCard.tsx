@@ -30,7 +30,7 @@ export function SmartFillCard(props: SmartFillCardProps) {
       className={cx(
         cardClass,
         'transition-colors duration-150',
-        smartFill.isDragging && 'border-ink bg-field',
+        smartFill.isDragging && 'border-accent bg-accent-soft',
       )}
     >
       <h2 className="flex items-center gap-1.5 text-sm font-bold text-ink mb-3">
@@ -88,7 +88,7 @@ export function SmartFillCard(props: SmartFillCardProps) {
       )}
 
       <div className="mt-3 flex items-center justify-between gap-2">
-        <label className="press inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-ink-soft rounded-xl border border-line hover:bg-field has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+        <label className="press inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-ink-soft rounded-xl border border-line hover:bg-accent-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-spark">
           <Upload className="size-3.5" />
           <span>{t('smartFill.upload')}</span>
           <input

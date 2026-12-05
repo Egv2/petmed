@@ -35,7 +35,7 @@ export function SheetTable({
   return (
     <table className="print-table w-full border-collapse text-xs">
       <thead>
-        <tr className="bg-field-hover text-ink">
+        <tr className="bg-accent-soft text-ink">
           <th className={`${HEADER_CELL_CLASS} px-2 text-left w-[115px]`}>
             {t('sheet.columnCategory')}
           </th>
@@ -72,7 +72,7 @@ export function SheetTable({
                 itemIndex === 0 ? (
                   <td
                     rowSpan={group.totalRows}
-                    className="category-cell border border-ink px-2 py-1.5 text-left font-bold bg-field align-middle"
+                    className="category-cell border border-ink px-2 py-1.5 text-left font-bold bg-spark-soft align-middle"
                   >
                     {t(`categories.${group.category}`)}
                   </td>

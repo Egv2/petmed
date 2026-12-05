@@ -8,6 +8,7 @@ export const DEFAULT_TOTAL_DAYS = 10;
 export const MAX_DURATION_DAYS = 60;
 export const MAX_EXTRA_BLANK_ROWS = 3;
 export const ROLLOVER_BLANK_ROWS = 2;
+export const MAX_STORED_PERIODS = 24;
 
 export const TOTAL_DAYS_OPTIONS = [7, 10, 14] as const;
 export const EXTRA_BLANK_ROW_OPTIONS = [0, 1, 2, 3] as const;

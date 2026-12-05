@@ -1,15 +1,21 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-canvas: #ebe8e2;
-  --color-surface: #ffffff;
-  --color-field: #f6f5f1;
-  --color-field-hover: #eeece6;
-  --color-line: #dedad2;
-  --color-line-strong: #c4bfb4;
-  --color-ink: #1b1a17;
-  --color-ink-soft: #5a564e;
-  --color-ink-faint: #77726a;
+  --color-canvas: #e4e8f0;
+  --color-surface: #fcfdff;
+  --color-field: #f0f3f9;
+  --color-field-hover: #e3e8f2;
+  --color-line: #d2d9e6;
+  --color-line-strong: #b1bcd1;
+  --color-ink: #0f1a35;
+  --color-ink-soft: #414c6c;
+  --color-ink-faint: #667190;
+  --color-accent: #2b4aa6;
+  --color-accent-strong: #1f3787;
+  --color-accent-soft: #dce4f7;
+  --color-on-accent: #ffffff;
+  --color-spark: #d9501a;
+  --color-spark-soft: #fde5d8;
   --color-danger: #b42318;
   --color-success: #1f6b4a;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -36,7 +42,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-spark);
     outline-offset: 2px;
   }
 
@@ -58,13 +64,13 @@
 }
 
 .disabled-cell {
-  background-color: #f3f1ec;
+  background-color: var(--color-field);
   background-image: repeating-linear-gradient(
     45deg,
-    #e4e1da,
-    #e4e1da 4px,
-    #f8f7f4 4px,
-    #f8f7f4 8px
+    var(--color-line),
+    var(--color-line) 4px,
+    var(--color-surface) 4px,
+    var(--color-surface) 8px
   );
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -198,6 +204,7 @@
   }
 
   #print-sheet {
+    background: #ffffff !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;

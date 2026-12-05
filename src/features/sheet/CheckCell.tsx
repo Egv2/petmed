@@ -21,7 +21,7 @@ export function CheckCell({ checked, onToggle }: CheckCellProps) {
         title={t('sheet.toggleCheck')}
         className={cx(
           'relative size-4 rounded-[3px] border-[1.5px] border-ink inline-flex items-center justify-center after:absolute after:-inset-1.5 after:content-[""]',
-          checked ? 'bg-ink text-white' : 'bg-surface text-transparent hover:bg-field-hover',
+          checked ? 'bg-accent text-on-accent' : 'bg-surface text-transparent hover:bg-field-hover',
         )}
       >
         <Check className="size-3 stroke-[3]" />

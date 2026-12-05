@@ -5,6 +5,7 @@ export interface ConfirmRequest {
   message: string;
   details?: readonly string[];
   confirmLabel?: string;
+  destructive?: boolean;
   onConfirm: () => void;
 }
 

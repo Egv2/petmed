@@ -7,6 +7,7 @@ import { createId } from '@/core/id';
 import type { MedicationDraft } from '@/core/types';
 import type { PushToast } from '@/hooks/useToasts';
 import { analyzePrescription, AnalysisError } from '@/services/analysis';
+import { resizeImageFile } from '@/services/image/resize-image';
 
 export interface UploadedImage {
   dataUrl: string;
@@ -50,12 +51,9 @@ export function useSmartFill({ notify, onPopulate, onAddAll }: UseSmartFillOptio
         notify(t('toast.imageTooLarge', { size: MAX_IMAGE_SIZE_MB }), 'error');
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        setImage({ dataUrl: String(reader.result), name: file.name || FALLBACK_IMAGE_NAME });
-      };
-      reader.onerror = () => notify(t('toast.imageReadFailed'), 'error');
-      reader.readAsDataURL(file);
+      resizeImageFile(file)
+        .then((dataUrl) => setImage({ dataUrl, name: file.name || FALLBACK_IMAGE_NAME }))
+        .catch(() => notify(t('toast.imageReadFailed'), 'error'));
     },
     [notify, t],
   );

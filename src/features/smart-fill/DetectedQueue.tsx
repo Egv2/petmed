@@ -24,7 +24,7 @@ export function DetectedQueue({ queue, onAddAll, onSelect, onRemove }: DetectedQ
         <button
           type="button"
           onClick={onAddAll}
-          className="press text-xs font-semibold text-ink underline underline-offset-2 hover:text-ink-soft"
+          className="press text-xs font-semibold text-accent underline underline-offset-2 hover:text-accent-strong"
         >
           {t('smartFill.addAll')}
         </button>

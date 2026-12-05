@@ -21,14 +21,19 @@ export interface Medication extends MedicationDraft {
   id: string;
 }
 
-export interface SheetState {
-  petName: string;
+export interface PeriodSnapshot {
   startDate: string;
   totalDays: number;
   medications: Medication[];
   checkedBoxes: Record<string, true>;
   showNotesBox: boolean;
   extraBlankRows: number;
+}
+
+export interface SheetState extends PeriodSnapshot {
+  petName: string;
+  pastPeriods: PeriodSnapshot[];
+  futurePeriods: PeriodSnapshot[];
 }
 
 export interface CategoryGroup {

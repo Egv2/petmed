@@ -71,6 +71,10 @@
   "sheet": {
     "nextPeriod": "Siguiente periodo",
     "nextPeriodHint": "Quitar los medicamentos terminados y preparar la tabla del siguiente periodo",
+    "nextPeriodExistingHint": "Ir a la tabla del siguiente periodo",
+    "previousPeriod": "Periodo anterior",
+    "previousPeriodHint": "Volver a la tabla del periodo anterior",
+    "periodIndicator": "Periodo {{current}}/{{total}}",
     "sample": "Ejemplo",
     "clear": "Borrar",
     "print": "Imprimir / PDF",
@@ -101,7 +105,7 @@
     "rolloverMessage": "El nuevo periodo empieza el {{date}}. Los medicamentos terminados se quitan y los de \"Hasta terminar\" se conservan.",
     "rolloverConfirm": "Crear tabla de continuación",
     "clearTitle": "Borrar la tabla",
-    "clearMessage": "Se eliminarán todos los medicamentos y marcas. ¿Estás seguro?",
+    "clearMessage": "Se eliminarán todos los medicamentos, marcas, el historial de periodos y el nombre del paciente, y también los datos guardados en este navegador. No se puede deshacer.",
     "clearConfirm": "Sí, borrar",
     "rolloverSummary": "Se quitan: {{removed}} · Continúan: {{remaining}}",
     "rolloverEmpty": "No quedará ningún medicamento."
@@ -117,10 +121,15 @@
     "queueAdded": "{{total}} medicamentos añadidos a la tabla.",
     "removed": "\"{{name}}\" eliminado de la lista.",
     "imageTooLarge": "La imagen puede pesar como máximo {{size}} MB.",
-    "imageReadFailed": "No se pudo leer la imagen."
+    "imageReadFailed": "No se pudo leer la imagen.",
+    "periodOutOfRange": "El siguiente periodo queda fuera del rango de fechas admitido."
   },
   "errors": {
-    "imageNeedsAi": "Leer la foto de una receta requiere análisis con IA, que todavía no está activado. Por ahora, escribe los datos del medicamento como texto."
+    "imageNeedsAi": "Leer la foto de una receta requiere análisis con IA, que no está disponible ahora. Inténtalo de nuevo en un momento o escribe los datos como texto.",
+    "aiUnavailable": "El análisis con IA no está disponible ahora. Inténtalo de nuevo.",
+    "aiRateLimited": "Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.",
+    "aiInvalidResponse": "No se pudo leer la respuesta de la IA. Inténtalo de nuevo.",
+    "aiRejected": "No se pudo procesar la solicitud. Prueba con una foto más nítida o un texto más corto."
   },
   "errorBoundary": {
     "title": "Algo salió mal",

@@ -3,10 +3,11 @@ import {
   MAX_EXTRA_BLANK_ROWS,
   MAX_PET_NAME_LENGTH,
   MAX_STORED_MEDICATIONS,
+  MAX_STORED_PERIODS,
   ROLLOVER_BLANK_ROWS,
   TOTAL_DAYS_OPTIONS,
 } from './constants';
-import { addDaysISO, getTodayISO, isValidISODate } from './dates';
+import { getNextStartDate, getTodayISO, isValidISODate } from './dates';
 import { createId } from './id';
 import {
   isCheckableKey,
@@ -14,7 +15,7 @@ import {
   rolloverMedications,
   sanitizeDraft,
 } from './medications';
-import type { Medication, MedicationDraft, SheetState } from './types';
+import type { Medication, MedicationDraft, PeriodSnapshot, SheetState } from './types';
 
 export type SheetAction =
   | { type: 'replace'; sheet: SheetState }
@@ -28,9 +29,10 @@ export type SheetAction =
   | { type: 'toggleCheck'; key: string }
   | { type: 'setShowNotesBox'; value: boolean }
   | { type: 'setExtraBlankRows'; value: number }
-  | { type: 'clearMedications' }
+  | { type: 'reset' }
   | { type: 'loadSample'; petName: string; medications: Medication[] }
-  | { type: 'rollover' };
+  | { type: 'previousPeriod' }
+  | { type: 'nextPeriod' };
 
 export function createInitialSheet(petName: string, medications: Medication[]): SheetState {
   return {
@@ -41,6 +43,53 @@ export function createInitialSheet(petName: string, medications: Medication[]): 
     checkedBoxes: {},
     showNotesBox: false,
     extraBlankRows: 0,
+    pastPeriods: [],
+    futurePeriods: [],
+  };
+}
+
+export function toPeriodSnapshot(state: SheetState): PeriodSnapshot {
+  return {
+    startDate: state.startDate,
+    totalDays: state.totalDays,
+    medications: state.medications,
+    checkedBoxes: state.checkedBoxes,
+    showNotesBox: state.showNotesBox,
+    extraBlankRows: state.extraBlankRows,
+  };
+}
+
+export function isPristineSheet(state: SheetState): boolean {
+  return (
+    state.petName === '' &&
+    state.medications.length === 0 &&
+    state.pastPeriods.length === 0 &&
+    state.futurePeriods.length === 0 &&
+    Object.keys(state.checkedBoxes).length === 0 &&
+    !state.showNotesBox &&
+    state.extraBlankRows === 0 &&
+    state.totalDays === DEFAULT_TOTAL_DAYS &&
+    state.startDate === getTodayISO()
+  );
+}
+
+function withStructuralChange(state: SheetState, changes: Partial<SheetState>): SheetState {
+  return { ...state, ...changes, futurePeriods: [] };
+}
+
+function advanceToNewPeriod(state: SheetState): SheetState {
+  const nextStart = getNextStartDate(state.startDate, state.totalDays);
+  if (!nextStart) return state;
+  const { surviving } = rolloverMedications(state.medications, state.totalDays);
+  return {
+    ...state,
+    startDate: nextStart,
+    medications: surviving,
+    checkedBoxes: {},
+    extraBlankRows: Math.max(state.extraBlankRows, ROLLOVER_BLANK_ROWS),
+    showNotesBox: true,
+    pastPeriods: [...state.pastPeriods, toPeriodSnapshot(state)].slice(-MAX_STORED_PERIODS),
+    futurePeriods: [],
   };
 }
 
@@ -51,7 +100,7 @@ function appendMedications(state: SheetState, drafts: readonly MedicationDraft[]
     .slice(0, Math.max(0, room))
     .map((draft) => ({ ...draft, id: createId() }));
   if (added.length === 0) return state;
-  return { ...state, medications: [...state.medications, ...added] };
+  return withStructuralChange(state, { medications: [...state.medications, ...added] });
 }
 
 export function sheetReducer(state: SheetState, action: SheetAction): SheetState {
@@ -60,14 +109,21 @@ export function sheetReducer(state: SheetState, action: SheetAction): SheetState
       return action.sheet;
     case 'setPetName':
       return { ...state, petName: action.petName.slice(0, MAX_PET_NAME_LENGTH) };
-    case 'setStartDate':
-      return {
-        ...state,
-        startDate: isValidISODate(action.startDate) ? action.startDate : getTodayISO(),
-      };
+    case 'setStartDate': {
+      const startDate = isValidISODate(action.startDate) ? action.startDate : getTodayISO();
+      return startDate === state.startDate ? state : withStructuralChange(state, { startDate });
+    }
     case 'setTotalDays':
-      return (TOTAL_DAYS_OPTIONS as readonly number[]).includes(action.totalDays)
-        ? { ...state, totalDays: action.totalDays }
+      return (TOTAL_DAYS_OPTIONS as readonly number[]).includes(action.totalDays) &&
+        action.totalDays !== state.totalDays
+        ? withStructuralChange(state, {
+            totalDays: action.totalDays,
+            checkedBoxes: pruneCheckedBoxes(
+              state.checkedBoxes,
+              state.medications,
+              action.totalDays,
+            ),
+          })
         : state;
     case 'addMedication':
       return appendMedications(state, [action.draft]);
@@ -82,19 +138,18 @@ export function sheetReducer(state: SheetState, action: SheetAction): SheetState
       const medications = state.medications.map((medication) =>
         medication.id === action.id ? { ...draft, id: medication.id } : medication,
       );
-      return {
-        ...state,
+      return withStructuralChange(state, {
         medications,
         checkedBoxes: pruneCheckedBoxes(state.checkedBoxes, medications, state.totalDays),
-      };
+      });
     }
     case 'removeMedication': {
       const medications = state.medications.filter((medication) => medication.id !== action.id);
-      return {
-        ...state,
+      if (medications.length === state.medications.length) return state;
+      return withStructuralChange(state, {
         medications,
         checkedBoxes: pruneCheckedBoxes(state.checkedBoxes, medications, state.totalDays),
-      };
+      });
     }
     case 'toggleCheck': {
       if (!isCheckableKey(action.key, state.medications, state.totalDays)) return state;
@@ -110,8 +165,8 @@ export function sheetReducer(state: SheetState, action: SheetAction): SheetState
         ...state,
         extraBlankRows: Math.min(MAX_EXTRA_BLANK_ROWS, Math.max(0, Math.trunc(action.value) || 0)),
       };
-    case 'clearMedications':
-      return { ...state, medications: [], checkedBoxes: {} };
+    case 'reset':
+      return createInitialSheet('', []);
     case 'loadSample':
       return {
         ...state,
@@ -119,16 +174,30 @@ export function sheetReducer(state: SheetState, action: SheetAction): SheetState
         totalDays: DEFAULT_TOTAL_DAYS,
         medications: action.medications,
         checkedBoxes: {},
+        pastPeriods: [],
+        futurePeriods: [],
       };
-    case 'rollover': {
-      const { surviving } = rolloverMedications(state.medications, state.totalDays);
+    case 'previousPeriod': {
+      const previous = state.pastPeriods.at(-1);
+      if (!previous) return state;
       return {
         ...state,
-        startDate: addDaysISO(state.startDate, state.totalDays),
-        medications: surviving,
-        checkedBoxes: {},
-        extraBlankRows: Math.max(state.extraBlankRows, ROLLOVER_BLANK_ROWS),
-        showNotesBox: true,
+        ...previous,
+        pastPeriods: state.pastPeriods.slice(0, -1),
+        futurePeriods: [toPeriodSnapshot(state), ...state.futurePeriods].slice(
+          0,
+          MAX_STORED_PERIODS,
+        ),
+      };
+    }
+    case 'nextPeriod': {
+      const [next, ...rest] = state.futurePeriods;
+      if (!next) return advanceToNewPeriod(state);
+      return {
+        ...state,
+        ...next,
+        pastPeriods: [...state.pastPeriods, toPeriodSnapshot(state)].slice(-MAX_STORED_PERIODS),
+        futurePeriods: rest,
       };
     }
   }

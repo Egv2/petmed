@@ -1,6 +1,6 @@
 export function PawLogo() {
   return (
-    <div className="size-9 rounded-xl bg-ink text-white flex items-center justify-center shrink-0">
+    <div className="size-9 rounded-xl bg-spark text-white flex items-center justify-center shrink-0">
       <svg className="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <circle cx="7.5" cy="8.5" r="2" />
         <circle cx="12" cy="6.5" r="2" />

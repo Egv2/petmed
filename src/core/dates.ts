@@ -27,6 +27,11 @@ export function addDaysISO(isoDate: string, daysToAdd: number): string {
   return toIso(date);
 }
 
+export function getNextStartDate(startDate: string, totalDays: number): string | null {
+  const next = addDaysISO(startDate, totalDays);
+  return isValidISODate(next) ? next : null;
+}
+
 export function formatDate(isoDate: string, locale: string): string {
   if (!isValidISODate(isoDate)) return '-';
   return parseIso(isoDate).toLocaleDateString(locale, {

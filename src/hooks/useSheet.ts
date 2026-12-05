@@ -23,7 +23,11 @@ export function useSheet() {
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
-      if (event.key !== STORAGE_KEY) return;
+      if (event.key !== null && event.key !== STORAGE_KEY) return;
+      if (event.newValue === null) {
+        dispatch({ type: 'reset' });
+        return;
+      }
       const synced = loadSheet();
       if (synced) dispatch({ type: 'replace', sheet: synced });
     };

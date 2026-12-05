@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest';
 
-import { createInitialSheet } from '@/core/sheet-reducer';
+import { createInitialSheet, sheetReducer } from '@/core/sheet-reducer';
 
-import { LEGACY_STORAGE_KEY, loadSheet, saveSheet, STORAGE_KEY } from './sheet-storage';
+import {
+  clearSavedSheet,
+  LEGACY_STORAGE_KEY,
+  loadSheet,
+  saveSheet,
+  STORAGE_KEY,
+} from './sheet-storage';
 
 function createStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
   return {
     getItem: (key: string) => data.get(key) ?? null,
     setItem: (key: string, value: string) => void data.set(key, value),
+    removeItem: (key: string) => void data.delete(key),
   };
 }
 
@@ -81,6 +88,8 @@ describe('sheet storage', () => {
       checkedBoxes: { x_0_1: true },
       showNotesBox: true,
       extraBlankRows: 2,
+      pastPeriods: [],
+      futurePeriods: [],
     });
   });
 
@@ -145,11 +154,78 @@ describe('sheet storage', () => {
         writes.push(key);
         data.set(key, value);
       },
+      removeItem: (key: string) => void data.delete(key),
     };
     const sheet = createInitialSheet('Pamuk', []);
     saveSheet(sheet, storage);
     saveSheet(sheet, storage);
     expect(writes).toHaveLength(1);
+  });
+
+  it('round-trips period history and survives a reload at an earlier period', () => {
+    const storage = createStorage();
+    const start = createInitialSheet('Pamuk', [
+      {
+        id: 'a',
+        category: 'oral',
+        name: 'X',
+        dose: '1',
+        timing: 'evening',
+        duration: 'until_finished',
+      },
+    ]);
+    const second = sheetReducer(start, { type: 'nextPeriod' });
+    const back = sheetReducer(second, { type: 'previousPeriod' });
+    saveSheet(back, storage);
+    const loaded = loadSheet(storage);
+    expect(loaded).toEqual(back);
+    expect(loaded?.futurePeriods).toHaveLength(1);
+  });
+
+  it('loads sheets saved before period history existed', () => {
+    const storage = createStorage({
+      [STORAGE_KEY]: JSON.stringify({ petName: 'Old', startDate: '2026-01-01', totalDays: 10 }),
+    });
+    expect(loadSheet(storage)).toMatchObject({ pastPeriods: [], futurePeriods: [] });
+  });
+
+  it('ignores malformed history entries', () => {
+    const storage = createStorage({
+      [STORAGE_KEY]: JSON.stringify({
+        petName: 'X',
+        pastPeriods: [null, 5, { startDate: '2026-01-01', totalDays: 7, medications: [] }],
+        futurePeriods: 'nope',
+      }),
+    });
+    const sheet = loadSheet(storage);
+    expect(sheet?.pastPeriods).toHaveLength(1);
+    expect(sheet?.pastPeriods[0]?.totalDays).toBe(7);
+    expect(sheet?.futurePeriods).toEqual([]);
+  });
+
+  it('removes both storage keys when a pristine sheet is saved', () => {
+    const storage = createStorage({
+      [STORAGE_KEY]: JSON.stringify({ petName: 'Pamuk' }),
+      [LEGACY_STORAGE_KEY]: JSON.stringify({ petName: 'Old' }),
+    });
+    saveSheet(sheetReducer(createInitialSheet('Pamuk', []), { type: 'reset' }), storage);
+    expect(storage.getItem(STORAGE_KEY)).toBeNull();
+    expect(storage.getItem(LEGACY_STORAGE_KEY)).toBeNull();
+    expect(loadSheet(storage)).toBeNull();
+  });
+
+  it('keeps a non-pristine empty sheet, and tolerates storage failures when clearing', () => {
+    const storage = createStorage();
+    saveSheet(createInitialSheet('Pamuk', []), storage);
+    expect(storage.getItem(STORAGE_KEY)).not.toBeNull();
+    const failing = {
+      getItem: () => null,
+      setItem: () => undefined,
+      removeItem: () => {
+        throw new Error('blocked');
+      },
+    };
+    expect(() => clearSavedSheet(failing)).not.toThrow();
   });
 
   it('returns null for malformed JSON', () => {

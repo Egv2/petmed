@@ -162,7 +162,7 @@ export function MedicationForm({ form, editingId, onSubmit, onInvalid }: Medicat
             className={cx(
               'w-16 px-2.5 py-2 text-xs font-semibold text-center',
               fieldBaseClass,
-              form.customDuration !== '' && 'border-ink bg-surface',
+              form.customDuration !== '' && 'border-accent bg-surface',
             )}
           />
         </div>

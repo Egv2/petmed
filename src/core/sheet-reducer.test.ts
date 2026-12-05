@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { createInitialSheet, sheetReducer } from './sheet-reducer';
+import { getTodayISO } from './dates';
+import { createInitialSheet, isPristineSheet, sheetReducer } from './sheet-reducer';
 import type { Medication, MedicationDraft } from './types';
 
 const draft: MedicationDraft = {
@@ -115,7 +116,7 @@ describe('sheetReducer', () => {
         ]),
         checkedBoxes: { short_0_1: true },
       },
-      { type: 'rollover' },
+      { type: 'nextPeriod' },
     );
     expect(state.startDate).toBe('2026-01-11');
     expect(state.medications.map((item) => item.id)).toEqual(['open']);
@@ -127,25 +128,118 @@ describe('sheetReducer', () => {
   it('keeps a larger blank row count when rolling over', () => {
     const state = sheetReducer(
       { ...seeded([{ ...draft, id: 'open', duration: 'until_finished' }]), extraBlankRows: 3 },
-      { type: 'rollover' },
+      { type: 'nextPeriod' },
     );
     expect(state.extraBlankRows).toBe(3);
   });
 
   it('can roll over into an empty sheet', () => {
     const state = sheetReducer(seeded([{ ...draft, id: 'done', duration: 5 }]), {
-      type: 'rollover',
+      type: 'nextPeriod',
     });
     expect(state.medications).toEqual([]);
   });
 
-  it('clears medications and check marks only', () => {
-    const state = sheetReducer(
-      { ...seeded([{ ...draft, id: 'x' }]), checkedBoxes: { x_0_1: true } },
-      { type: 'clearMedications' },
+  it('keeps the previous period reachable after rolling over', () => {
+    const start = {
+      ...seeded([
+        { ...draft, id: 'short', duration: 7 },
+        { ...draft, id: 'open', duration: 'until_finished' },
+      ]),
+      checkedBoxes: { short_0_1: true } as Record<string, true>,
+    };
+    const next = sheetReducer(start, { type: 'nextPeriod' });
+    expect(next.pastPeriods).toHaveLength(1);
+    const back = sheetReducer(next, { type: 'previousPeriod' });
+    expect(back).toMatchObject({
+      startDate: '2026-01-01',
+      checkedBoxes: { short_0_1: true },
+      pastPeriods: [],
+    });
+    expect(back.medications.map((item) => item.id)).toEqual(['short', 'open']);
+    expect(back.futurePeriods).toHaveLength(1);
+  });
+
+  it('moves forward through existing periods instead of rolling over again', () => {
+    const rolled = sheetReducer(seeded([{ ...draft, id: 'open', duration: 'until_finished' }]), {
+      type: 'nextPeriod',
+    });
+    const checked = sheetReducer(rolled, { type: 'toggleCheck', key: 'open_0_1' });
+    const back = sheetReducer(checked, { type: 'previousPeriod' });
+    const forward = sheetReducer(back, { type: 'nextPeriod' });
+    expect(forward.startDate).toBe('2026-01-11');
+    expect(forward.checkedBoxes).toEqual({ open_0_1: true });
+    expect(forward.pastPeriods).toHaveLength(1);
+    expect(forward.futurePeriods).toEqual([]);
+  });
+
+  it('does nothing when there is no previous period', () => {
+    const state = seeded();
+    expect(sheetReducer(state, { type: 'previousPeriod' })).toBe(state);
+  });
+
+  it('keeps later periods when only check marks change', () => {
+    const rolled = sheetReducer(seeded([{ ...draft, id: 'open', duration: 'until_finished' }]), {
+      type: 'nextPeriod',
+    });
+    const back = sheetReducer(rolled, { type: 'previousPeriod' });
+    const checked = sheetReducer(back, { type: 'toggleCheck', key: 'open_0_1' });
+    expect(checked.futurePeriods).toHaveLength(1);
+  });
+
+  it('discards later periods when the schedule or medications change', () => {
+    const rolled = sheetReducer(seeded([{ ...draft, id: 'open', duration: 'until_finished' }]), {
+      type: 'nextPeriod',
+    });
+    const back = sheetReducer(rolled, { type: 'previousPeriod' });
+    const changes = [
+      { type: 'setStartDate', startDate: '2026-03-01' },
+      { type: 'setTotalDays', totalDays: 14 },
+      { type: 'addMedication', draft },
+      { type: 'removeMedication', id: 'open' },
+      { type: 'updateMedication', id: 'open', draft: { ...draft, name: 'Other' } },
+    ] as const;
+    for (const action of changes) {
+      expect(sheetReducer(back, action).futurePeriods).toEqual([]);
+    }
+    expect(sheetReducer(back, { type: 'setStartDate', startDate: '2026-01-01' })).toBe(back);
+    expect(sheetReducer(back, { type: 'setTotalDays', totalDays: 10 })).toBe(back);
+  });
+
+  it('caps stored history and refuses to roll past the supported date range', () => {
+    let state = seeded([{ ...draft, id: 'open', duration: 'until_finished' }]);
+    for (let i = 0; i < 30; i += 1) state = sheetReducer(state, { type: 'nextPeriod' });
+    expect(state.pastPeriods).toHaveLength(24);
+
+    const edge = { ...seeded([{ ...draft, id: 'open', duration: 'until_finished' }]) };
+    edge.startDate = '9999-12-28';
+    expect(sheetReducer(edge, { type: 'nextPeriod' })).toBe(edge);
+  });
+
+  it('reset returns a pristine sheet, including history and start date', () => {
+    const rolled = sheetReducer(
+      { ...seeded([{ ...draft, id: 'open', duration: 'until_finished' }]), petName: 'Pamuk' },
+      { type: 'nextPeriod' },
     );
+    const state = sheetReducer(rolled, { type: 'reset' });
+    expect(state.startDate).toBe(getTodayISO());
+    expect(state.pastPeriods).toEqual([]);
     expect(state.medications).toEqual([]);
-    expect(state.checkedBoxes).toEqual({});
-    expect(state.petName).toBe('Pamuk');
+    expect(state.petName).toBe('');
+    expect(isPristineSheet(state)).toBe(true);
+    expect(isPristineSheet(rolled)).toBe(false);
+  });
+
+  it('loading the sample starts a fresh history', () => {
+    const rolled = sheetReducer(seeded([{ ...draft, id: 'open', duration: 'until_finished' }]), {
+      type: 'nextPeriod',
+    });
+    const state = sheetReducer(rolled, {
+      type: 'loadSample',
+      petName: 'Pamuk',
+      medications: [{ ...draft, id: 's' }],
+    });
+    expect(state.pastPeriods).toEqual([]);
+    expect(state.futurePeriods).toEqual([]);
   });
 });

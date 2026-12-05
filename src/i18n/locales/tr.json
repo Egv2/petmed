@@ -71,6 +71,10 @@
   "sheet": {
     "nextPeriod": "Sonraki Dönem",
     "nextPeriodHint": "Biten ilaçları çıkarıp sonraki dönem çizelgesini hazırla",
+    "nextPeriodExistingHint": "Sonraki dönemin çizelgesine geç",
+    "previousPeriod": "Önceki Dönem",
+    "previousPeriodHint": "Bir önceki dönemin çizelgesine dön",
+    "periodIndicator": "Dönem {{current}}/{{total}}",
     "sample": "Örnek",
     "clear": "Temizle",
     "print": "Yazdır / PDF",
@@ -101,7 +105,7 @@
     "rolloverMessage": "Yeni dönem {{date}} tarihinde başlayacak. Süresi dolan ilaçlar çıkarılır, \"Bitene kadar\" olanlar korunur.",
     "rolloverConfirm": "Devam Çizelgesini Oluştur",
     "clearTitle": "Tabloyu Temizle",
-    "clearMessage": "Tüm ilaç kayıtları ve işaretlemeler silinecek. Emin misiniz?",
+    "clearMessage": "Tüm ilaçlar, işaretlemeler, dönem geçmişi ve hasta adı silinecek; tarayıcıda kayıtlı veriler de kaldırılacak. Bu işlem geri alınamaz.",
     "clearConfirm": "Evet, Temizle",
     "rolloverSummary": "Çıkarılacak: {{removed}} · Devam eden: {{remaining}}",
     "rolloverEmpty": "Hiç ilaç kalmayacak."
@@ -117,10 +121,15 @@
     "queueAdded": "{{total}} ilaç tabloya eklendi.",
     "removed": "\"{{name}}\" listeden kaldırıldı.",
     "imageTooLarge": "Görsel en fazla {{size}} MB olabilir.",
-    "imageReadFailed": "Görsel okunamadı."
+    "imageReadFailed": "Görsel okunamadı.",
+    "periodOutOfRange": "Sonraki dönem desteklenen tarih aralığının dışında kalıyor."
   },
   "errors": {
-    "imageNeedsAi": "Reçete fotoğrafını okumak yapay zeka çözümlemesi gerektirir ve bu özellik henüz etkin değil. Şimdilik ilaç bilgisini metin olarak yazın."
+    "imageNeedsAi": "Reçete fotoğrafını okumak için yapay zeka analizi gerekiyor ve şu an kullanılamıyor. Biraz sonra tekrar deneyin ya da bilgileri yazın.",
+    "aiUnavailable": "Yapay zeka analizi şu an kullanılamıyor. Lütfen tekrar deneyin.",
+    "aiRateLimited": "Çok fazla istek gönderildi. Bir dakika bekleyip tekrar deneyin.",
+    "aiInvalidResponse": "Yapay zeka yanıtı okunamadı. Lütfen tekrar deneyin.",
+    "aiRejected": "Bu istek işlenemedi. Daha net bir fotoğraf ya da daha kısa bir metin deneyin."
   },
   "errorBoundary": {
     "title": "Bir sorun oluştu",

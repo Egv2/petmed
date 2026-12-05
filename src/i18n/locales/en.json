@@ -71,6 +71,10 @@
   "sheet": {
     "nextPeriod": "Next Period",
     "nextPeriodHint": "Remove finished medications and prepare the next period sheet",
+    "nextPeriodExistingHint": "Go to the next period's sheet",
+    "previousPeriod": "Previous Period",
+    "previousPeriodHint": "Go back to the previous period's sheet",
+    "periodIndicator": "Period {{current}}/{{total}}",
     "sample": "Sample",
     "clear": "Clear",
     "print": "Print / PDF",
@@ -101,7 +105,7 @@
     "rolloverMessage": "The new period starts on {{date}}. Finished medications are removed and \"Until finished\" ones are kept.",
     "rolloverConfirm": "Create Continuation Sheet",
     "clearTitle": "Clear Sheet",
-    "clearMessage": "All medication entries and check marks will be deleted. Are you sure?",
+    "clearMessage": "All medications, check marks, period history and the patient name will be deleted, and the data saved in this browser will be removed. This cannot be undone.",
     "clearConfirm": "Yes, Clear",
     "rolloverSummary": "Removed: {{removed}} · Continuing: {{remaining}}",
     "rolloverEmpty": "No medications will remain."
@@ -117,10 +121,15 @@
     "queueAdded": "{{total}} medications added to the sheet.",
     "removed": "\"{{name}}\" removed from the list.",
     "imageTooLarge": "The image can be at most {{size}} MB.",
-    "imageReadFailed": "The image could not be read."
+    "imageReadFailed": "The image could not be read.",
+    "periodOutOfRange": "The next period falls outside the supported date range."
   },
   "errors": {
-    "imageNeedsAi": "Reading a prescription photo requires AI analysis, which is not enabled yet. For now, type the medication details as text."
+    "imageNeedsAi": "Reading a prescription photo needs AI analysis, which is unavailable right now. Try again in a moment or type the details as text.",
+    "aiUnavailable": "AI analysis is unavailable right now. Please try again.",
+    "aiRateLimited": "Too many requests. Wait a minute and try again.",
+    "aiInvalidResponse": "The AI answer could not be read. Please try again.",
+    "aiRejected": "This request could not be processed. Try a clearer photo or shorter text."
   },
   "errorBoundary": {
     "title": "Something went wrong",

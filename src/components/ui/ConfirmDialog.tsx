@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ConfirmRequest } from '@/hooks/useConfirmDialog';
 
-import { primaryButtonClass, secondaryButtonClass } from './styles';
+import { dangerSolidButtonClass, primaryButtonClass, secondaryButtonClass } from './styles';
 
 interface ConfirmDialogProps {
   request: ConfirmRequest;
@@ -50,7 +50,11 @@ export function ConfirmDialog({ request, open, onConfirm, onCancel }: ConfirmDia
           <button type="button" onClick={onCancel} className={`${secondaryButtonClass} text-sm`}>
             {t('confirm.cancel')}
           </button>
-          <button type="button" onClick={onConfirm} className={primaryButtonClass}>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className={request.destructive ? dangerSolidButtonClass : primaryButtonClass}
+          >
             {request.confirmLabel ?? t('confirm.defaultConfirm')}
           </button>
         </div>

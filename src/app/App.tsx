@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ToastViewport } from '@/components/ui/ToastViewport';
-import { addDaysISO, formatDate } from '@/core/dates';
+import { formatDate, getNextStartDate } from '@/core/dates';
 import { rolloverMedications } from '@/core/medications';
+import { isPristineSheet } from '@/core/sheet-reducer';
 import type { Medication, MedicationDraft } from '@/core/types';
 import { Header } from '@/features/header/Header';
 import { MedicationForm } from '@/features/medication-form/MedicationForm';
@@ -36,9 +37,23 @@ export function App() {
     else dispatch({ type: 'addMedication', draft });
   };
 
+  const goToPreviousPeriod = () => {
+    dispatch({ type: 'previousPeriod' });
+    form.reset();
+  };
+
   const requestNextPeriod = () => {
+    if (sheet.futurePeriods.length > 0) {
+      dispatch({ type: 'nextPeriod' });
+      form.reset();
+      return;
+    }
     if (sheet.medications.length === 0) return;
-    const nextStart = addDaysISO(sheet.startDate, sheet.totalDays);
+    const nextStart = getNextStartDate(sheet.startDate, sheet.totalDays);
+    if (!nextStart) {
+      pushToast(t('toast.periodOutOfRange'), 'error');
+      return;
+    }
     const { surviving, removedCount } = rolloverMedications(sheet.medications, sheet.totalDays);
     confirmDialog.askConfirmation({
       title: t('confirm.rolloverTitle', { days: sheet.totalDays }),
@@ -51,7 +66,8 @@ export function App() {
       ],
       confirmLabel: t('confirm.rolloverConfirm'),
       onConfirm: () => {
-        dispatch({ type: 'rollover' });
+        dispatch({ type: 'nextPeriod' });
+        form.reset();
         pushToast(
           t('toast.rolloverDone', { removed: removedCount, remaining: surviving.length }),
           'success',
@@ -70,13 +86,14 @@ export function App() {
   };
 
   const requestClear = () => {
-    if (sheet.medications.length === 0) return;
+    if (isPristineSheet(sheet)) return;
     confirmDialog.askConfirmation({
       title: t('confirm.clearTitle'),
       message: t('confirm.clearMessage'),
       confirmLabel: t('confirm.clearConfirm'),
+      destructive: true,
       onConfirm: () => {
-        dispatch({ type: 'clearMedications' });
+        dispatch({ type: 'reset' });
         form.reset();
       },
     });
@@ -94,7 +111,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink antialiased selection:bg-ink selection:text-white">
+    <div className="min-h-screen bg-canvas text-ink antialiased selection:bg-spark selection:text-white">
       <ToastViewport toasts={toasts} />
       {confirmDialog.request && (
         <ConfirmDialog
@@ -131,6 +148,7 @@ export function App() {
 
         <SheetPanel
           sheet={sheet}
+          onPreviousPeriod={goToPreviousPeriod}
           onNextPeriod={requestNextPeriod}
           onLoadSample={loadSample}
           onClear={requestClear}
