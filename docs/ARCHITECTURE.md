@@ -31,14 +31,14 @@ free text / photo
 services/analysis  ->  MedicationDraft[]
       |
       v
-medication form (human review)  ->  sheetReducer  ->  SheetState
+sheetReducer  ->  SheetState  <-  medication form (edits)
                                                           |
                                       storage (localStorage) <-> PrintableSheet
 ```
 
 1. `smart-fill` resizes any photo in the browser and sends the request to `analyzePrescription`, which calls `/api/analyze` and falls back to the offline parser for text when AI is unavailable.
-2. A single draft fills the form. Several drafts wait in a queue, where each one can be sent to the form or all can be added at once. Nothing is added to the sheet before the user confirms.
-3. The user confirms through the form, which dispatches `addMedication` or `updateMedication`.
+2. Every analyzed draft is added straight to the sheet (identical rows already on the sheet are skipped) and the new rows animate in. The row's edit button loads it into the form for corrections.
+3. Manual entries go through the form, which dispatches `addMedication` or `updateMedication`.
 4. `useSheet` persists every state change through `storage`.
 5. `features/sheet` renders the state as an A4 landscape table.
 

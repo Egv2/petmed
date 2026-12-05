@@ -7,6 +7,7 @@ import { SheetOptions } from './SheetOptions';
 
 interface SheetPanelProps {
   sheet: SheetState;
+  revealedRows: ReadonlyMap<string, number>;
   onPreviousPeriod: () => void;
   onNextPeriod: () => void;
   onLoadSample: () => void;
@@ -21,6 +22,7 @@ interface SheetPanelProps {
 
 export function SheetPanel({
   sheet,
+  revealedRows,
   onPreviousPeriod,
   onNextPeriod,
   onLoadSample,
@@ -57,6 +59,7 @@ export function SheetPanel({
       </div>
       <PrintableSheet
         sheet={sheet}
+        revealedRows={revealedRows}
         onToggleCheck={onToggleCheck}
         onEdit={onEdit}
         onRemove={onRemove}

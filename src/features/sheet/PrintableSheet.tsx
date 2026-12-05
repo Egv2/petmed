@@ -9,12 +9,19 @@ import { SheetTable } from './SheetTable';
 
 interface PrintableSheetProps {
   sheet: SheetState;
+  revealedRows: ReadonlyMap<string, number>;
   onToggleCheck: (key: string) => void;
   onEdit: (medication: Medication) => void;
   onRemove: (medication: Medication) => void;
 }
 
-export function PrintableSheet({ sheet, onToggleCheck, onEdit, onRemove }: PrintableSheetProps) {
+export function PrintableSheet({
+  sheet,
+  revealedRows,
+  onToggleCheck,
+  onEdit,
+  onRemove,
+}: PrintableSheetProps) {
   const { t, i18n } = useTranslation();
   const { petName, startDate, totalDays, medications, checkedBoxes, showNotesBox, extraBlankRows } =
     sheet;
@@ -55,6 +62,7 @@ export function PrintableSheet({ sheet, onToggleCheck, onEdit, onRemove }: Print
           totalDays={totalDays}
           checkedBoxes={checkedBoxes}
           extraBlankRows={extraBlankRows}
+          revealedRows={revealedRows}
           onToggleCheck={onToggleCheck}
           onEdit={onEdit}
           onRemove={onRemove}

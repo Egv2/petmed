@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ToastViewport } from '@/components/ui/ToastViewport';
 import { formatDate, getNextStartDate } from '@/core/dates';
-import { rolloverMedications } from '@/core/medications';
+import { isSameTreatment, rolloverMedications } from '@/core/medications';
 import { isPristineSheet } from '@/core/sheet-reducer';
 import type { Medication, MedicationDraft } from '@/core/types';
 import { Header } from '@/features/header/Header';
@@ -13,6 +13,7 @@ import { SheetPanel } from '@/features/sheet/SheetPanel';
 import { SmartFillCard } from '@/features/smart-fill/SmartFillCard';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useRevealedRows } from '@/hooks/useRevealedRows';
 import { useSheet } from '@/hooks/useSheet';
 import { useToasts } from '@/hooks/useToasts';
 import { toSupportedLanguage } from '@/i18n/config';
@@ -24,6 +25,7 @@ export function App() {
   const form = useMedicationForm();
   const { toasts, pushToast } = useToasts();
   const confirmDialog = useConfirmDialog();
+  const { revealed, arm: armReveal } = useRevealedRows(sheet.medications);
 
   useDocumentTitle(t('app.name'), sheet.petName);
 
@@ -33,8 +35,25 @@ export function App() {
       : null;
 
   const submitMedication = (draft: MedicationDraft, targetId: string | null) => {
-    if (targetId) dispatch({ type: 'updateMedication', id: targetId, draft });
-    else dispatch({ type: 'addMedication', draft });
+    if (targetId) {
+      dispatch({ type: 'updateMedication', id: targetId, draft });
+      return;
+    }
+    armReveal();
+    dispatch({ type: 'addMedication', draft });
+  };
+
+  const addDrafts = (drafts: MedicationDraft[]) => {
+    const fresh = drafts.filter(
+      (draft) => !sheet.medications.some((medication) => isSameTreatment(medication, draft)),
+    );
+    if (fresh.length === 0) {
+      pushToast(t('toast.alreadyOnSheet'));
+      return;
+    }
+    armReveal();
+    dispatch({ type: 'addMedications', drafts: fresh });
+    pushToast(t('toast.added', { count: fresh.length }), 'success');
   };
 
   const goToPreviousPeriod = () => {
@@ -77,6 +96,7 @@ export function App() {
   };
 
   const loadSample = () => {
+    armReveal();
     dispatch({
       type: 'loadSample',
       petName: t('sample.petName'),
@@ -133,11 +153,7 @@ export function App() {
 
       <main className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <section className="no-print lg:col-span-4 flex flex-col gap-5">
-          <SmartFillCard
-            notify={pushToast}
-            onPopulate={(draft) => form.populate(draft)}
-            onAddAll={(drafts) => dispatch({ type: 'addMedications', drafts })}
-          />
+          <SmartFillCard notify={pushToast} onAddDrafts={addDrafts} />
           <MedicationForm
             form={form}
             editingId={editingId}
@@ -148,6 +164,7 @@ export function App() {
 
         <SheetPanel
           sheet={sheet}
+          revealedRows={revealed}
           onPreviousPeriod={goToPreviousPeriod}
           onNextPeriod={requestNextPeriod}
           onLoadSample={loadSample}

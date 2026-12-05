@@ -6,13 +6,11 @@ import { cardClass, fieldBaseClass, primaryButtonClass } from '@/components/ui/s
 import type { MedicationDraft } from '@/core/types';
 import type { PushToast } from '@/hooks/useToasts';
 
-import { DetectedQueue } from './DetectedQueue';
 import { useSmartFill } from './useSmartFill';
 
 interface SmartFillCardProps {
   notify: PushToast;
-  onPopulate: (draft: MedicationDraft) => void;
-  onAddAll: (drafts: MedicationDraft[]) => void;
+  onAddDrafts: (drafts: MedicationDraft[]) => void;
 }
 
 const EXAMPLE_KEYS = ['first', 'second', 'third'] as const;
@@ -20,7 +18,7 @@ const EXAMPLE_KEYS = ['first', 'second', 'third'] as const;
 export function SmartFillCard(props: SmartFillCardProps) {
   const { t } = useTranslation();
   const smartFill = useSmartFill(props);
-  const showExamples = smartFill.text === '' && smartFill.queue.length === 0;
+  const showExamples = smartFill.text === '';
 
   return (
     <div
@@ -117,15 +115,6 @@ export function SmartFillCard(props: SmartFillCardProps) {
           )}
         </button>
       </div>
-
-      {smartFill.queue.length > 0 && (
-        <DetectedQueue
-          queue={smartFill.queue}
-          onAddAll={smartFill.addAllQueued}
-          onSelect={smartFill.moveQueuedToForm}
-          onRemove={smartFill.removeQueued}
-        />
-      )}
     </div>
   );
 }

@@ -12,6 +12,7 @@ interface SheetTableProps {
   totalDays: number;
   checkedBoxes: Record<string, true>;
   extraBlankRows: number;
+  revealedRows: ReadonlyMap<string, number>;
   onToggleCheck: (key: string) => void;
   onEdit: (medication: Medication) => void;
   onRemove: (medication: Medication) => void;
@@ -25,6 +26,7 @@ export function SheetTable({
   totalDays,
   checkedBoxes,
   extraBlankRows,
+  revealedRows,
   onToggleCheck,
   onEdit,
   onRemove,
@@ -67,6 +69,7 @@ export function SheetTable({
               days={days}
               totalDays={totalDays}
               checkedBoxes={checkedBoxes}
+              revealIndex={revealedRows.get(medication.id)}
               startsNewCategory={itemIndex === 0 && groupIndex > 0}
               categoryCell={
                 itemIndex === 0 ? (

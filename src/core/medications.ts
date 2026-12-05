@@ -102,3 +102,17 @@ export function sanitizeDraft(draft: MedicationDraft): MedicationDraft | null {
     duration: draft.duration === UNTIL_FINISHED ? UNTIL_FINISHED : clampDuration(draft.duration),
   };
 }
+
+function sameText(left: string, right: string): boolean {
+  return left.trim().toLowerCase() === right.trim().toLowerCase();
+}
+
+export function isSameTreatment(left: MedicationDraft, right: MedicationDraft): boolean {
+  return (
+    sameText(left.name, right.name) &&
+    sameText(left.dose, right.dose) &&
+    left.category === right.category &&
+    left.timing === right.timing &&
+    left.duration === right.duration
+  );
+}

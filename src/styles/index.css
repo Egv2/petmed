@@ -153,7 +153,28 @@
   animation: flag-in 220ms var(--ease-out-strong);
 }
 
+@keyframes row-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.row-reveal {
+  animation: row-reveal 460ms var(--ease-out-strong) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .row-reveal {
+    animation-name: row-fade;
+    animation-duration: 200ms;
+  }
+
   .press:active:not(:disabled) {
     transform: none;
   }
@@ -177,6 +198,16 @@
   }
 }
 
+@keyframes row-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media print {
   @page {
     size: A4 landscape;
@@ -192,6 +223,10 @@
 
   .no-print {
     display: none !important;
+  }
+
+  .row-reveal {
+    animation: none !important;
   }
 
   #print-wrapper {

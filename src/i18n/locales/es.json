@@ -43,9 +43,6 @@
     "removeImage": "Quitar imagen",
     "analyze": "Analizar",
     "analyzing": "Analizando",
-    "queueTitle": "Encontrados ({{total}})",
-    "addAll": "Añadir todos",
-    "removeFromQueue": "Quitar de la cola",
     "examples": {
       "first": "Flagyl mañana y noche 0,7 ml 7 días",
       "second": "Implex mañana 1 ml hasta terminar",
@@ -115,14 +112,15 @@
     "invalidImage": "Elige una imagen válida (JPG, PNG, WebP).",
     "nothingToAnalyze": "Escribe un texto o sube una foto de la receta.",
     "nothingFound": "No se encontró ningún medicamento.",
-    "multipleFound": "Se encontraron {{total}} medicamentos.",
     "analysisFailed": "El análisis falló.",
     "rolloverDone": "Nuevo periodo listo. Se quitaron {{removed}}, continúan {{remaining}}.",
-    "queueAdded": "{{total}} medicamentos añadidos a la tabla.",
     "removed": "\"{{name}}\" eliminado de la lista.",
     "imageTooLarge": "La imagen puede pesar como máximo {{size}} MB.",
     "imageReadFailed": "No se pudo leer la imagen.",
-    "periodOutOfRange": "El siguiente periodo queda fuera del rango de fechas admitido."
+    "periodOutOfRange": "El siguiente periodo queda fuera del rango de fechas admitido.",
+    "added_one": "Tratamiento añadido a la tabla.",
+    "added_other": "{{count}} tratamientos añadidos a la tabla.",
+    "alreadyOnSheet": "Ya está en la tabla."
   },
   "errors": {
     "imageNeedsAi": "Leer la foto de una receta requiere análisis con IA, que no está disponible ahora. Inténtalo de nuevo en un momento o escribe los datos como texto.",

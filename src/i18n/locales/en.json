@@ -43,9 +43,6 @@
     "removeImage": "Remove image",
     "analyze": "Analyze",
     "analyzing": "Analyzing",
-    "queueTitle": "Found ({{total}})",
-    "addAll": "Add All",
-    "removeFromQueue": "Remove from queue",
     "examples": {
       "first": "Flagyl morning and evening 0.7 ml 7 days",
       "second": "Implex morning 1 ml until finished",
@@ -115,14 +112,15 @@
     "invalidImage": "Choose a valid image (JPG, PNG, WebP).",
     "nothingToAnalyze": "Type some text or upload a prescription photo.",
     "nothingFound": "No medication found.",
-    "multipleFound": "{{total}} medications found.",
     "analysisFailed": "Analysis failed.",
     "rolloverDone": "New period ready. {{removed}} removed, {{remaining}} continuing.",
-    "queueAdded": "{{total}} medications added to the sheet.",
     "removed": "\"{{name}}\" removed from the list.",
     "imageTooLarge": "The image can be at most {{size}} MB.",
     "imageReadFailed": "The image could not be read.",
-    "periodOutOfRange": "The next period falls outside the supported date range."
+    "periodOutOfRange": "The next period falls outside the supported date range.",
+    "added_one": "Treatment added to the sheet.",
+    "added_other": "{{count}} treatments added to the sheet.",
+    "alreadyOnSheet": "Already on the sheet."
   },
   "errors": {
     "imageNeedsAi": "Reading a prescription photo needs AI analysis, which is unavailable right now. Try again in a moment or type the details as text.",

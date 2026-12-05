@@ -6,6 +6,7 @@ import { buildCheckKey, getActiveDays, getSlotsForTiming } from '@/core/medicati
 import type { Medication, SheetDay } from '@/core/types';
 import { UNTIL_FINISHED } from '@/core/types';
 import { cx } from '@/components/ui/cx';
+import { MAX_REVEAL_STEPS, REVEAL_STEP_MS } from '@/hooks/useRevealedRows';
 
 import { CheckCell } from './CheckCell';
 
@@ -16,6 +17,7 @@ interface MedicationRowsProps {
   checkedBoxes: Record<string, true>;
   categoryCell: ReactNode;
   startsNewCategory: boolean;
+  revealIndex: number | undefined;
   onToggleCheck: (key: string) => void;
   onEdit: (medication: Medication) => void;
   onRemove: (medication: Medication) => void;
@@ -28,6 +30,7 @@ export function MedicationRows({
   checkedBoxes,
   categoryCell,
   startsNewCategory,
+  revealIndex,
   onToggleCheck,
   onEdit,
   onRemove,
@@ -43,7 +46,16 @@ export function MedicationRows({
   return slots.map((slot, slotIndex) => (
     <tr
       key={slot}
-      className={cx('group', slotIndex === 0 && startsNewCategory && 'border-t-2 border-t-ink')}
+      className={cx(
+        'group',
+        slotIndex === 0 && startsNewCategory && 'border-t-2 border-t-ink',
+        revealIndex !== undefined && 'row-reveal',
+      )}
+      style={
+        revealIndex === undefined
+          ? undefined
+          : { animationDelay: `${Math.min(revealIndex, MAX_REVEAL_STEPS) * REVEAL_STEP_MS}ms` }
+      }
     >
       {slotIndex === 0 && categoryCell}
 

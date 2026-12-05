@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MAX_IMAGE_SIZE_MB, MAX_SMART_FILL_LENGTH } from '@/core/constants';
-import { createId } from '@/core/id';
 import type { MedicationDraft } from '@/core/types';
 import type { PushToast } from '@/hooks/useToasts';
 import { analyzePrescription, AnalysisError } from '@/services/analysis';
@@ -14,15 +13,9 @@ export interface UploadedImage {
   name: string;
 }
 
-export interface QueuedMedication {
-  key: string;
-  draft: MedicationDraft;
-}
-
 interface UseSmartFillOptions {
   notify: PushToast;
-  onPopulate: (draft: MedicationDraft) => void;
-  onAddAll: (drafts: MedicationDraft[]) => void;
+  onAddDrafts: (drafts: MedicationDraft[]) => void;
 }
 
 const FALLBACK_IMAGE_NAME = 'prescription.png';
@@ -32,13 +25,12 @@ function carriesFiles(event: DragEvent<HTMLElement>): boolean {
   return Array.from(event.dataTransfer.types).includes('Files');
 }
 
-export function useSmartFill({ notify, onPopulate, onAddAll }: UseSmartFillOptions) {
+export function useSmartFill({ notify, onAddDrafts }: UseSmartFillOptions) {
   const { t } = useTranslation();
   const [text, setText] = useState('');
   const [image, setImage] = useState<UploadedImage | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [queue, setQueue] = useState<QueuedMedication[]>([]);
 
   const readImageFile = useCallback(
     (file: File | null | undefined) => {
@@ -103,20 +95,12 @@ export function useSmartFill({ notify, onPopulate, onAddAll }: UseSmartFillOptio
           dose: t('analysis.defaultDose'),
         },
       );
-      const [first] = drafts;
-
-      if (!first) {
+      if (drafts.length === 0) {
         notify(t('toast.nothingFound'), 'error');
         return;
       }
 
-      if (drafts.length === 1) {
-        onPopulate(first);
-        setQueue([]);
-      } else {
-        setQueue(drafts.map((draft) => ({ key: createId(), draft })));
-        notify(t('toast.multipleFound', { total: drafts.length }), 'success');
-      }
+      onAddDrafts(drafts);
       setText('');
       setImage(null);
     } catch (error) {
@@ -128,27 +112,11 @@ export function useSmartFill({ notify, onPopulate, onAddAll }: UseSmartFillOptio
     }
   };
 
-  const addAllQueued = () => {
-    onAddAll(queue.map((item) => item.draft));
-    notify(t('toast.queueAdded', { total: queue.length }), 'success');
-    setQueue([]);
-  };
-
-  const moveQueuedToForm = (item: QueuedMedication) => {
-    onPopulate(item.draft);
-    setQueue((previous) => previous.filter((queued) => queued.key !== item.key));
-  };
-
-  const removeQueued = (key: string) => {
-    setQueue((previous) => previous.filter((item) => item.key !== key));
-  };
-
   return {
     text,
     image,
     isDragging,
     isAnalyzing,
-    queue,
     setText: (value: string) => setText(value.slice(0, MAX_SMART_FILL_LENGTH)),
     clearImage: () => setImage(null),
     readImageFile,
@@ -157,8 +125,5 @@ export function useSmartFill({ notify, onPopulate, onAddAll }: UseSmartFillOptio
     handleDragOver,
     handleDragLeave,
     analyze,
-    addAllQueued,
-    moveQueuedToForm,
-    removeQueued,
   };
 }

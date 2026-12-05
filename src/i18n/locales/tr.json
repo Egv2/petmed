@@ -43,9 +43,6 @@
     "removeImage": "Görseli kaldır",
     "analyze": "Çözümle",
     "analyzing": "Çözümleniyor",
-    "queueTitle": "Bulunan ilaçlar ({{total}})",
-    "addAll": "Hepsini Ekle",
-    "removeFromQueue": "Kuyruktan çıkar",
     "examples": {
       "first": "Flagyl sabah akşam 0.7 ml 7 gün",
       "second": "Implex sabah 1 ml bitene kadar",
@@ -115,14 +112,15 @@
     "invalidImage": "Geçerli bir görsel seçin (JPG, PNG, WebP).",
     "nothingToAnalyze": "Bir metin yazın veya reçete görseli yükleyin.",
     "nothingFound": "İlaç bulunamadı.",
-    "multipleFound": "{{total}} ilaç bulundu.",
     "analysisFailed": "Çözümleme başarısız oldu.",
     "rolloverDone": "Yeni dönem hazır. {{removed}} ilaç çıkarıldı, {{remaining}} devam ediyor.",
-    "queueAdded": "{{total}} ilaç tabloya eklendi.",
     "removed": "\"{{name}}\" listeden kaldırıldı.",
     "imageTooLarge": "Görsel en fazla {{size}} MB olabilir.",
     "imageReadFailed": "Görsel okunamadı.",
-    "periodOutOfRange": "Sonraki dönem desteklenen tarih aralığının dışında kalıyor."
+    "periodOutOfRange": "Sonraki dönem desteklenen tarih aralığının dışında kalıyor.",
+    "added_one": "Tedavi çizelgeye eklendi.",
+    "added_other": "Çizelgeye {{count}} tedavi eklendi.",
+    "alreadyOnSheet": "Zaten çizelgede."
   },
   "errors": {
     "imageNeedsAi": "Reçete fotoğrafını okumak için yapay zeka analizi gerekiyor ve şu an kullanılamıyor. Biraz sonra tekrar deneyin ya da bilgileri yazın.",

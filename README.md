@@ -23,9 +23,9 @@
 ## 🐾 Features
 
 - **Print-first sheet.** Plain HTML and CSS (`@media print`, `@page { size: A4 landscape }`): one check box per dose per day, hatched days where no dose is due, repeated table headers on continuation pages, optional notes area and blank rows. No PDF library needed.
-- **AI quick fill.** Type a note or upload a prescription photo. The text is analyzed through OpenRouter's free model router with a strict JSON schema, then validated again before it reaches the form. Several medications found in one go wait in a queue.
+- **AI quick fill.** Type a note or upload a prescription photo. The text is analyzed through OpenRouter's free model router with a strict JSON schema, then validated again before it reaches the form. Everything found is added to the sheet in one go and revealed row by row.
 - **Works offline too.** If AI is unavailable or rate limited, typed text falls back to a built-in multilingual parser.
-- **Human in the loop.** Nothing is added to the sheet until you confirm it in the form.
+- **Easy to correct.** Hover a row to edit or delete it; edits reuse the same form. Every change is saved to your browser immediately.
 - **Continuation sheets.** "Next period" drops finished medications, counts down the remaining days and keeps open-ended ones, with a confirmation that shows what will change.
 - **Three languages.** Turkish, English and Spanish. The app opens in your browser or device language and switches from the round flag in the header.
 - **Private by default.** The sheet lives in your browser's `localStorage`. Saved data is versioned and older sheets are migrated automatically.
@@ -45,9 +45,9 @@ Open the printed local URL. The app works right away; to enable AI analysis, add
 ## 🧠 How AI analysis works
 
 ```text
-browser ──> POST /api/analyze ──> Worker guards ──> OpenRouter ──> validate ──> browser ──> form
- (resizes     same origin, size,      holds the key,     strict JSON      normalize,     re-checks    you
-  photo)      type and rate limits    system prompt      schema           de-duplicate   the answer   confirm
+browser ──> POST /api/analyze ──> Worker guards ──> OpenRouter ──> validate ──> browser ──> sheet
+ (resizes     same origin, size,      holds the key,     strict JSON      normalize,     re-checks    rows
+  photo)      type and rate limits    system prompt      schema           de-duplicate   the answer   reveal
 ```
 
 - The browser never talks to OpenRouter. The API key lives only in the Worker environment and never reaches the browser bundle or any response.

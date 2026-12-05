@@ -6,6 +6,7 @@ import {
   getActiveDays,
   groupByCategory,
   isCheckableKey,
+  isSameTreatment,
   parseCheckKey,
   pruneCheckedBoxes,
   rolloverMedications,
@@ -132,5 +133,25 @@ describe('clampDuration', () => {
     expect(clampDuration(Number.NaN)).toBe(7);
     expect(clampDuration(200)).toBe(60);
     expect(clampDuration(-4)).toBe(1);
+  });
+});
+
+describe('isSameTreatment', () => {
+  const draft = {
+    category: 'general',
+    name: 'Flagyl',
+    dose: '0.7 ml',
+    timing: 'morning',
+    duration: 7,
+  } as const;
+
+  it('ignores case and surrounding spaces', () => {
+    expect(isSameTreatment(draft, { ...draft, name: ' flagyl ', dose: '0.7 ML' })).toBe(true);
+  });
+
+  it('tells different schedules apart', () => {
+    expect(isSameTreatment(draft, { ...draft, timing: 'evening' })).toBe(false);
+    expect(isSameTreatment(draft, { ...draft, duration: 'until_finished' })).toBe(false);
+    expect(isSameTreatment(draft, { ...draft, name: 'Implex' })).toBe(false);
   });
 });

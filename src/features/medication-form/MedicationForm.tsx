@@ -160,7 +160,7 @@ export function MedicationForm({ form, editingId, onSubmit, onInvalid }: Medicat
             placeholder={t('form.customPlaceholder')}
             aria-label={t('form.customLabel')}
             className={cx(
-              'w-16 px-2.5 py-2 text-xs font-semibold text-center',
+              'w-[4.5rem] px-2 py-2 text-xs font-semibold text-center',
               fieldBaseClass,
               form.customDuration !== '' && 'border-accent bg-surface',
             )}
