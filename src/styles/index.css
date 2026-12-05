@@ -1,0 +1,244 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #ebe8e2;
+  --color-surface: #ffffff;
+  --color-field: #f6f5f1;
+  --color-field-hover: #eeece6;
+  --color-line: #dedad2;
+  --color-line-strong: #c4bfb4;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #5a564e;
+  --color-ink-faint: #77726a;
+  --color-danger: #b42318;
+  --color-success: #1f6b4a;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  button:not(:disabled),
+  select,
+  [role='button'],
+  label:has(input[type='file']) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
+}
+
+@utility press {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out-strong);
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+.disabled-cell {
+  background-color: #f3f1ec;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #e4e1da,
+    #e4e1da 4px,
+    #f8f7f4 4px,
+    #f8f7f4 8px
+  );
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.toast {
+  transition:
+    opacity 200ms var(--ease-out-strong),
+    transform 200ms var(--ease-out-strong);
+}
+
+.toast[data-leaving='true'] {
+  opacity: 0;
+  transform: translateY(4px);
+  transition-duration: 140ms;
+}
+
+@starting-style {
+  .toast {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.dialog {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 140ms var(--ease-out-strong),
+    transform 140ms var(--ease-out-strong),
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 200ms;
+}
+
+.dialog::backdrop {
+  background-color: transparent;
+  transition:
+    background-color 140ms var(--ease-out-strong),
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  background-color: rgb(27 26 23 / 0.45);
+  transition-duration: 200ms;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .dialog[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+@keyframes flag-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.flag-in {
+  animation: flag-in 220ms var(--ease-out-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+
+  .toast,
+  .toast[data-leaving='true'],
+  .dialog,
+  .dialog[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .toast,
+    .dialog[open] {
+      transform: none;
+    }
+  }
+
+  .flag-in {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #print-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  #print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .print-table {
+    break-inside: auto;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-table th,
+  .print-table td {
+    border-color: #111827 !important;
+    padding: 5px 4px !important;
+  }
+
+  .print-table thead th {
+    background-color: #f3f1ec !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .category-cell {
+    background-color: #faf9f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-keep-together {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

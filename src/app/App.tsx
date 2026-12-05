@@ -1,0 +1,147 @@
+import { useTranslation } from 'react-i18next';
+
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { ToastViewport } from '@/components/ui/ToastViewport';
+import { addDaysISO, formatDate } from '@/core/dates';
+import { rolloverMedications } from '@/core/medications';
+import type { Medication, MedicationDraft } from '@/core/types';
+import { Header } from '@/features/header/Header';
+import { MedicationForm } from '@/features/medication-form/MedicationForm';
+import { useMedicationForm } from '@/features/medication-form/useMedicationForm';
+import { SheetPanel } from '@/features/sheet/SheetPanel';
+import { SmartFillCard } from '@/features/smart-fill/SmartFillCard';
+import { useConfirmDialog } from '@/hooks/useConfirmDialog';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useSheet } from '@/hooks/useSheet';
+import { useToasts } from '@/hooks/useToasts';
+import { toSupportedLanguage } from '@/i18n/config';
+import { createLocalizedSampleMedications } from '@/i18n/sample-data';
+
+export function App() {
+  const { t, i18n } = useTranslation();
+  const [sheet, dispatch] = useSheet();
+  const form = useMedicationForm();
+  const { toasts, pushToast } = useToasts();
+  const confirmDialog = useConfirmDialog();
+
+  useDocumentTitle(t('app.name'), sheet.petName);
+
+  const editingId =
+    form.editingId && sheet.medications.some((medication) => medication.id === form.editingId)
+      ? form.editingId
+      : null;
+
+  const submitMedication = (draft: MedicationDraft, targetId: string | null) => {
+    if (targetId) dispatch({ type: 'updateMedication', id: targetId, draft });
+    else dispatch({ type: 'addMedication', draft });
+  };
+
+  const requestNextPeriod = () => {
+    if (sheet.medications.length === 0) return;
+    const nextStart = addDaysISO(sheet.startDate, sheet.totalDays);
+    const { surviving, removedCount } = rolloverMedications(sheet.medications, sheet.totalDays);
+    confirmDialog.askConfirmation({
+      title: t('confirm.rolloverTitle', { days: sheet.totalDays }),
+      message: t('confirm.rolloverMessage', {
+        date: formatDate(nextStart, toSupportedLanguage(i18n.language)),
+      }),
+      details: [
+        t('confirm.rolloverSummary', { removed: removedCount, remaining: surviving.length }),
+        ...(surviving.length === 0 ? [t('confirm.rolloverEmpty')] : []),
+      ],
+      confirmLabel: t('confirm.rolloverConfirm'),
+      onConfirm: () => {
+        dispatch({ type: 'rollover' });
+        pushToast(
+          t('toast.rolloverDone', { removed: removedCount, remaining: surviving.length }),
+          'success',
+        );
+      },
+    });
+  };
+
+  const loadSample = () => {
+    dispatch({
+      type: 'loadSample',
+      petName: t('sample.petName'),
+      medications: createLocalizedSampleMedications(t),
+    });
+    form.reset();
+  };
+
+  const requestClear = () => {
+    if (sheet.medications.length === 0) return;
+    confirmDialog.askConfirmation({
+      title: t('confirm.clearTitle'),
+      message: t('confirm.clearMessage'),
+      confirmLabel: t('confirm.clearConfirm'),
+      onConfirm: () => {
+        dispatch({ type: 'clearMedications' });
+        form.reset();
+      },
+    });
+  };
+
+  const editMedication = (medication: Medication) => {
+    const { id, ...draft } = medication;
+    form.populate(draft, id);
+  };
+
+  const removeMedication = (medication: Medication) => {
+    dispatch({ type: 'removeMedication', id: medication.id });
+    if (form.editingId === medication.id) form.reset();
+    pushToast(t('toast.removed', { name: medication.name }));
+  };
+
+  return (
+    <div className="min-h-screen bg-canvas text-ink antialiased selection:bg-ink selection:text-white">
+      <ToastViewport toasts={toasts} />
+      {confirmDialog.request && (
+        <ConfirmDialog
+          request={confirmDialog.request}
+          open={confirmDialog.isOpen}
+          onConfirm={confirmDialog.confirm}
+          onCancel={confirmDialog.dismiss}
+        />
+      )}
+
+      <Header
+        petName={sheet.petName}
+        startDate={sheet.startDate}
+        totalDays={sheet.totalDays}
+        onPetNameChange={(petName) => dispatch({ type: 'setPetName', petName })}
+        onStartDateChange={(startDate) => dispatch({ type: 'setStartDate', startDate })}
+        onTotalDaysChange={(totalDays) => dispatch({ type: 'setTotalDays', totalDays })}
+      />
+
+      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section className="no-print lg:col-span-4 flex flex-col gap-5">
+          <SmartFillCard
+            notify={pushToast}
+            onPopulate={(draft) => form.populate(draft)}
+            onAddAll={(drafts) => dispatch({ type: 'addMedications', drafts })}
+          />
+          <MedicationForm
+            form={form}
+            editingId={editingId}
+            onSubmit={submitMedication}
+            onInvalid={() => pushToast(t('toast.nameAndDoseRequired'), 'error')}
+          />
+        </section>
+
+        <SheetPanel
+          sheet={sheet}
+          onNextPeriod={requestNextPeriod}
+          onLoadSample={loadSample}
+          onClear={requestClear}
+          onPrint={() => window.print()}
+          onShowNotesBoxChange={(value) => dispatch({ type: 'setShowNotesBox', value })}
+          onExtraBlankRowsChange={(value) => dispatch({ type: 'setExtraBlankRows', value })}
+          onToggleCheck={(key) => dispatch({ type: 'toggleCheck', key })}
+          onEdit={editMedication}
+          onRemove={removeMedication}
+        />
+      </main>
+    </div>
+  );
+}

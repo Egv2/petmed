@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "Patimed"
+  },
+  "header": {
+    "petNamePlaceholder": "Nombre de la mascota",
+    "petNameLabel": "Nombre de la mascota",
+    "startDateLabel": "Fecha de inicio",
+    "totalDaysLabel": "Número de días de la tabla",
+    "daysOption": "{{days}} días",
+    "languageLabel": "Idioma: {{language}}"
+  },
+  "categories": {
+    "general": "General / Interno",
+    "oral": "Cavidad oral",
+    "skin": "Hongos / Piel",
+    "eyeEar": "Ojos / Oídos",
+    "supplement": "Suplemento / Vitamina"
+  },
+  "timings": {
+    "morning": "Mañana",
+    "evening": "Noche",
+    "morning_evening": "Mañana y Noche",
+    "twice_daily": "2 veces al día"
+  },
+  "slots": {
+    "morning": "Mañana",
+    "evening": "Noche",
+    "application1": "1.ª apl.",
+    "application2": "2.ª apl."
+  },
+  "durations": {
+    "days_one": "{{count}} Día",
+    "days_other": "{{count}} Días",
+    "untilFinished": "Hasta terminar",
+    "untilFinishedPreset": "Hasta Terminar"
+  },
+  "smartFill": {
+    "title": "Relleno rápido",
+    "placeholder": "Ej: \"Flagyl mañana y noche 0,7 ml 7 días\"",
+    "upload": "Subir receta",
+    "imageAlt": "Vista previa de la receta",
+    "removeImage": "Quitar imagen",
+    "analyze": "Analizar",
+    "analyzing": "Analizando",
+    "queueTitle": "Encontrados ({{total}})",
+    "addAll": "Añadir todos",
+    "removeFromQueue": "Quitar de la cola",
+    "examples": {
+      "first": "Flagyl mañana y noche 0,7 ml 7 días",
+      "second": "Implex mañana 1 ml hasta terminar",
+      "third": "Travazol pomada 2 veces al día capa fina 7 días"
+    }
+  },
+  "form": {
+    "titleNew": "Añadir tratamiento",
+    "titleEdit": "Editar tratamiento",
+    "cancel": "Cancelar",
+    "category": "Categoría",
+    "name": "Medicamento",
+    "namePlaceholder": "Flagyl 125/5 ml",
+    "dose": "Dosis",
+    "dosePlaceholder": "0,7 ml",
+    "timing": "Momento",
+    "duration": "Duración",
+    "customPlaceholder": "Otro",
+    "customLabel": "Número de días personalizado",
+    "submitNew": "Añadir a la lista",
+    "submitEdit": "Guardar cambios"
+  },
+  "sheet": {
+    "nextPeriod": "Siguiente periodo",
+    "nextPeriodHint": "Quitar los medicamentos terminados y preparar la tabla del siguiente periodo",
+    "sample": "Ejemplo",
+    "clear": "Borrar",
+    "print": "Imprimir / PDF",
+    "notesToggle": "Espacio de notas",
+    "extraRows": "Filas vacías",
+    "documentTitle": "Tabla de control de medicación y tratamiento",
+    "patientName": "Nombre del paciente:",
+    "startLabel": "Inicio:",
+    "columnCategory": "Sección",
+    "columnMedication": "Medicamento / Producto",
+    "columnDose": "Dosis e instrucciones",
+    "columnSlot": "Toma",
+    "dayLabel": "Día {{index}}",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "toggleCheck": "Marcar / Desmarcar",
+    "extraTreatment": "Tratamiento extra / nuevo",
+    "emptyTitle": "Aún no hay tratamientos.",
+    "emptyHint": "Añade un medicamento con el formulario.",
+    "notesTitle": "Notas de control del veterinario / Observaciones:",
+    "footerNote": "* Días rayados: sin dosis.",
+    "getWell": "¡Que se mejore pronto! 🐾"
+  },
+  "confirm": {
+    "cancel": "Cancelar",
+    "defaultConfirm": "Confirmar",
+    "rolloverTitle": "Pasar al siguiente periodo (+{{days}} días)",
+    "rolloverMessage": "El nuevo periodo empieza el {{date}}. Los medicamentos terminados se quitan y los de \"Hasta terminar\" se conservan.",
+    "rolloverConfirm": "Crear tabla de continuación",
+    "clearTitle": "Borrar la tabla",
+    "clearMessage": "Se eliminarán todos los medicamentos y marcas. ¿Estás seguro?",
+    "clearConfirm": "Sí, borrar",
+    "rolloverSummary": "Se quitan: {{removed}} · Continúan: {{remaining}}",
+    "rolloverEmpty": "No quedará ningún medicamento."
+  },
+  "toast": {
+    "nameAndDoseRequired": "El nombre y la dosis son obligatorios.",
+    "invalidImage": "Elige una imagen válida (JPG, PNG, WebP).",
+    "nothingToAnalyze": "Escribe un texto o sube una foto de la receta.",
+    "nothingFound": "No se encontró ningún medicamento.",
+    "multipleFound": "Se encontraron {{total}} medicamentos.",
+    "analysisFailed": "El análisis falló.",
+    "rolloverDone": "Nuevo periodo listo. Se quitaron {{removed}}, continúan {{remaining}}.",
+    "queueAdded": "{{total}} medicamentos añadidos a la tabla.",
+    "removed": "\"{{name}}\" eliminado de la lista.",
+    "imageTooLarge": "La imagen puede pesar como máximo {{size}} MB.",
+    "imageReadFailed": "No se pudo leer la imagen."
+  },
+  "errors": {
+    "imageNeedsAi": "Leer la foto de una receta requiere análisis con IA, que todavía no está activado. Por ahora, escribe los datos del medicamento como texto."
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "fallbackMessage": "Ocurrió un error inesperado.",
+    "reload": "Recargar página"
+  },
+  "analysis": {
+    "defaultMedicationName": "Medicamento indicado",
+    "defaultDose": "1 dosis"
+  },
+  "sample": {
+    "petName": "Copito",
+    "medications": {
+      "flagyl": {
+        "name": "Flagyl 125/5 ml susp.",
+        "dose": "0,7 ml"
+      },
+      "implex": {
+        "name": "Implex",
+        "dose": "1 ml"
+      },
+      "fortiflora": {
+        "name": "Fortiflora",
+        "dose": "1 sobre"
+      },
+      "diaDogNCat": {
+        "name": "Dia dog n cat",
+        "dose": "1/2 comprimido"
+      },
+      "diasolve": {
+        "name": "Diasolve",
+        "dose": "1/2 sobre"
+      },
+      "proseptik": {
+        "name": "Proseptik solución",
+        "dose": "0,5 ml"
+      },
+      "fiorce": {
+        "name": "Fiorce Hierba de San Juan",
+        "dose": "1 pulsación (0,5 ml)"
+      },
+      "hydrogenPeroxide": {
+        "name": "Agua oxigenada",
+        "dose": "Limpiar la zona"
+      },
+      "travazol": {
+        "name": "Travazol pomada",
+        "dose": "Aplicar una capa fina"
+      }
+    }
+  }
+}

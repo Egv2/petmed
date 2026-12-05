@@ -1,0 +1,175 @@
+{
+  "app": {
+    "name": "Patimed"
+  },
+  "header": {
+    "petNamePlaceholder": "Hayvan adı",
+    "petNameLabel": "Evcil Hayvan Adı",
+    "startDateLabel": "Başlangıç Tarihi",
+    "totalDaysLabel": "Tablo Gün Sayısı",
+    "daysOption": "{{days}} Günlük",
+    "languageLabel": "Dil: {{language}}"
+  },
+  "categories": {
+    "general": "Genel / İç Tedavi",
+    "oral": "Ağız İçi",
+    "skin": "Mantar / Deri",
+    "eyeEar": "Göz / Kulak",
+    "supplement": "Takviye / Vitamin"
+  },
+  "timings": {
+    "morning": "Sabah",
+    "evening": "Akşam",
+    "morning_evening": "Sabah & Akşam",
+    "twice_daily": "Günde 2 kez"
+  },
+  "slots": {
+    "morning": "Sabah",
+    "evening": "Akşam",
+    "application1": "1. Uyg.",
+    "application2": "2. Uyg."
+  },
+  "durations": {
+    "days_one": "{{count}} Gün",
+    "days_other": "{{count}} Gün",
+    "untilFinished": "Bitene kadar",
+    "untilFinishedPreset": "Bitene Kadar"
+  },
+  "smartFill": {
+    "title": "Hızlı Doldur",
+    "placeholder": "Örn: \"Flagyl sabah akşam 0.7 ml 7 gün\"",
+    "upload": "Reçete Yükle",
+    "imageAlt": "Reçete önizleme",
+    "removeImage": "Görseli kaldır",
+    "analyze": "Çözümle",
+    "analyzing": "Çözümleniyor",
+    "queueTitle": "Bulunan ilaçlar ({{total}})",
+    "addAll": "Hepsini Ekle",
+    "removeFromQueue": "Kuyruktan çıkar",
+    "examples": {
+      "first": "Flagyl sabah akşam 0.7 ml 7 gün",
+      "second": "Implex sabah 1 ml bitene kadar",
+      "third": "Travazol pomad günde 2 kez ince tabaka 7 gün"
+    }
+  },
+  "form": {
+    "titleNew": "Tedavi Ekle",
+    "titleEdit": "Tedaviyi Düzenle",
+    "cancel": "İptal Et",
+    "category": "Kategori",
+    "name": "İlaç adı",
+    "namePlaceholder": "Flagyl 125/5 ml",
+    "dose": "Doz",
+    "dosePlaceholder": "0.7 ml",
+    "timing": "Zaman",
+    "duration": "Süre",
+    "customPlaceholder": "Özel",
+    "customLabel": "Özel gün sayısı",
+    "submitNew": "Listeye Ekle",
+    "submitEdit": "Değişiklikleri Kaydet"
+  },
+  "sheet": {
+    "nextPeriod": "Sonraki Dönem",
+    "nextPeriodHint": "Biten ilaçları çıkarıp sonraki dönem çizelgesini hazırla",
+    "sample": "Örnek",
+    "clear": "Temizle",
+    "print": "Yazdır / PDF",
+    "notesToggle": "Not alanı",
+    "extraRows": "Boş satır",
+    "documentTitle": "İlaç & Tedavi Takip Tablosu",
+    "patientName": "Hasta Adı:",
+    "startLabel": "Başlangıç:",
+    "columnCategory": "Bölüm",
+    "columnMedication": "İlaç / Ürün",
+    "columnDose": "Doz & Talimat",
+    "columnSlot": "Öğün",
+    "dayLabel": "{{index}}.Gün",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "toggleCheck": "İşaretle / Kaldır",
+    "extraTreatment": "Ek / Yeni Tedavi",
+    "emptyTitle": "Henüz tedavi yok.",
+    "emptyHint": "Soldaki formdan ilaç ekleyin.",
+    "notesTitle": "Veteriner Kontrol Notları / Gözlemler:",
+    "footerNote": "* Taralı günlerde ilaç verilmez.",
+    "getWell": "Geçmiş olsun 🐾"
+  },
+  "confirm": {
+    "cancel": "Vazgeç",
+    "defaultConfirm": "Onayla",
+    "rolloverTitle": "Sonraki Döneme Geç (+{{days}} Gün)",
+    "rolloverMessage": "Yeni dönem {{date}} tarihinde başlayacak. Süresi dolan ilaçlar çıkarılır, \"Bitene kadar\" olanlar korunur.",
+    "rolloverConfirm": "Devam Çizelgesini Oluştur",
+    "clearTitle": "Tabloyu Temizle",
+    "clearMessage": "Tüm ilaç kayıtları ve işaretlemeler silinecek. Emin misiniz?",
+    "clearConfirm": "Evet, Temizle",
+    "rolloverSummary": "Çıkarılacak: {{removed}} · Devam eden: {{remaining}}",
+    "rolloverEmpty": "Hiç ilaç kalmayacak."
+  },
+  "toast": {
+    "nameAndDoseRequired": "İlaç adı ve doz gerekli.",
+    "invalidImage": "Geçerli bir görsel seçin (JPG, PNG, WebP).",
+    "nothingToAnalyze": "Bir metin yazın veya reçete görseli yükleyin.",
+    "nothingFound": "İlaç bulunamadı.",
+    "multipleFound": "{{total}} ilaç bulundu.",
+    "analysisFailed": "Çözümleme başarısız oldu.",
+    "rolloverDone": "Yeni dönem hazır. {{removed}} ilaç çıkarıldı, {{remaining}} devam ediyor.",
+    "queueAdded": "{{total}} ilaç tabloya eklendi.",
+    "removed": "\"{{name}}\" listeden kaldırıldı.",
+    "imageTooLarge": "Görsel en fazla {{size}} MB olabilir.",
+    "imageReadFailed": "Görsel okunamadı."
+  },
+  "errors": {
+    "imageNeedsAi": "Reçete fotoğrafını okumak yapay zeka çözümlemesi gerektirir ve bu özellik henüz etkin değil. Şimdilik ilaç bilgisini metin olarak yazın."
+  },
+  "errorBoundary": {
+    "title": "Bir sorun oluştu",
+    "fallbackMessage": "Beklenmeyen bir hata oluştu.",
+    "reload": "Sayfayı Yenile"
+  },
+  "analysis": {
+    "defaultMedicationName": "Belirtilen İlaç",
+    "defaultDose": "1 doz"
+  },
+  "sample": {
+    "petName": "Pamuk",
+    "medications": {
+      "flagyl": {
+        "name": "Flagyl 125/5 ml süsp.",
+        "dose": "0.7 ml"
+      },
+      "implex": {
+        "name": "Implex",
+        "dose": "1 ml"
+      },
+      "fortiflora": {
+        "name": "Fortiflora",
+        "dose": "1 Şase"
+      },
+      "diaDogNCat": {
+        "name": "Dia dog n cat",
+        "dose": "1/2 Tablet"
+      },
+      "diasolve": {
+        "name": "Diasolve",
+        "dose": "1/2 Şase"
+      },
+      "proseptik": {
+        "name": "Proseptik Solüsyon",
+        "dose": "0.5 ml"
+      },
+      "fiorce": {
+        "name": "Fiorce Sarı Kantaron",
+        "dose": "1 Pompa (0.5 ml)"
+      },
+      "hydrogenPeroxide": {
+        "name": "Oksijenli Su",
+        "dose": "Bölge temizlenecek"
+      },
+      "travazol": {
+        "name": "Travazol Pomad",
+        "dose": "İnce tabaka sür"
+      }
+    }
+  }
+}
