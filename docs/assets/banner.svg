@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Patimed</title>
+  <desc id="desc">Patimed. Pet medication tracking sheets, ready to print.</desc>
+  <defs>
+    <symbol id="paw" viewBox="0 0 24 24">
+      <circle cx="7.5" cy="8.5" r="2" />
+      <circle cx="12" cy="6.5" r="2" />
+      <circle cx="16.5" cy="8.5" r="2" />
+      <path d="M12 11c-3.1 0-5.5 2.4-5.5 5.2 0 1.6 1.2 2.8 2.8 2.8 1 0 1.8-.4 2.7-.4s1.7.4 2.7.4c1.6 0 2.8-1.2 2.8-2.8 0-2.8-2.4-5.2-5.5-5.2z" />
+    </symbol>
+  </defs>
+
+  <rect width="1200" height="300" fill="#e4e8f0" />
+
+  <g fill="#2b4aa6">
+    <use href="#paw" x="640" y="196" width="64" height="64" opacity="0.1" transform="rotate(-18 672 228)" />
+    <use href="#paw" x="738" y="132" width="52" height="52" opacity="0.14" transform="rotate(14 764 158)" />
+    <use href="#paw" x="826" y="186" width="72" height="72" opacity="0.1" transform="rotate(-8 862 222)" />
+    <use href="#paw" x="930" y="104" width="58" height="58" opacity="0.16" transform="rotate(20 959 133)" />
+    <use href="#paw" x="1012" y="168" width="84" height="84" opacity="0.12" transform="rotate(-14 1054 210)" />
+    <use href="#paw" x="1106" y="64" width="64" height="64" opacity="0.14" transform="rotate(10 1138 96)" />
+    <use href="#paw" x="1090" y="226" width="40" height="40" opacity="0.18" transform="rotate(26 1110 246)" />
+    <use href="#paw" x="560" y="40" width="36" height="36" opacity="0.1" transform="rotate(-24 578 58)" />
+    <use href="#paw" x="24" y="214" width="56" height="56" opacity="0.1" transform="rotate(16 52 242)" />
+    <use href="#paw" x="30" y="30" width="38" height="38" opacity="0.12" transform="rotate(-20 49 49)" />
+  </g>
+  <g fill="#d9501a">
+    <use href="#paw" x="690" y="52" width="46" height="46" opacity="0.2" transform="rotate(-10 713 75)" />
+    <use href="#paw" x="880" y="52" width="38" height="38" opacity="0.18" transform="rotate(18 899 71)" />
+    <use href="#paw" x="1160" y="168" width="34" height="34" opacity="0.2" transform="rotate(-16 1177 185)" />
+    <use href="#paw" x="948" y="224" width="44" height="44" opacity="0.2" transform="rotate(8 970 246)" />
+  </g>
+
+  <rect x="110" y="88" width="124" height="124" rx="34" fill="#d9501a" />
+  <use href="#paw" x="134" y="112" width="76" height="76" fill="#ffffff" />
+
+  <text x="262" y="166" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-3" fill="#0f1a35">Patimed</text>
+  <text x="266" y="208" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="500" fill="#414c6c">Pet medication tracking sheets, ready to print</text>
+  <rect x="266" y="228" width="64" height="5" rx="2.5" fill="#d9501a" />
+  <rect x="340" y="228" width="26" height="5" rx="2.5" fill="#2b4aa6" />
+</svg>
