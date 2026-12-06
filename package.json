@@ -10,10 +10,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -21,6 +21,13 @@
     "test:watch": "vitest",
     "test:live": "vitest run --config vitest.live.config.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "semi": true,
+    "trailingComma": "all",
+    "arrowParens": "always"
   },
   "dependencies": {
     "i18next": "^27.2.11",

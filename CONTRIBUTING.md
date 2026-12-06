@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Node.js 22 or newer is required (see `.nvmrc`).
+Node.js 22 or newer is required.
 
 ## Before opening a pull request
 

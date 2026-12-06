@@ -20,18 +20,18 @@
 
 > Patimed is a record-keeping aid. It does not give medical advice. Always follow your veterinarian's instructions.
 
-## 🐾 Features
+## Features
 
 - **Print-first sheet.** Plain HTML and CSS (`@media print`, `@page { size: A4 landscape }`): one check box per dose per day, hatched days where no dose is due, repeated table headers on continuation pages, optional notes area and blank rows. No PDF library needed.
 - **AI quick fill.** Type a note or upload a prescription photo. The text is analyzed through OpenRouter's free model router with a strict JSON schema, then validated again before it reaches the form. Everything found is added to the sheet in one go and revealed row by row.
 - **Works offline too.** If AI is unavailable or rate limited, typed text falls back to a built-in multilingual parser.
 - **Easy to correct.** Hover a row to edit or delete it; edits reuse the same form. Every change is saved to your browser immediately.
-- **Continuation sheets.** "Next period" drops finished medications, counts down the remaining days and keeps open-ended ones, with a confirmation that shows what will change.
+- **Continuation sheets.** "Next period" drops finished medications, counts down the remaining days and keeps open-ended ones, with a confirmation that shows what will change. Earlier and later periods stay saved in your browser, so you can step back and forth between them.
 - **Three languages.** Turkish, English and Spanish. The app opens in your browser or device language and switches from the round flag in the header.
 - **Private by default.** The sheet lives in your browser's `localStorage`. Saved data is versioned and older sheets are migrated automatically.
 - **Accessible.** Labeled form controls, visible focus states, keyboard-friendly dialogs and `prefers-reduced-motion` support.
 
-## 🚀 Quick start
+## Quick start
 
 Requires Node.js 22 or newer.
 
@@ -42,7 +42,7 @@ npm run dev
 
 Open the printed local URL. The app works right away; to enable AI analysis, add an API key (see [Configuration](#configuration)).
 
-## 🧠 How AI analysis works
+## How AI analysis works
 
 ```text
 browser ──> POST /api/analyze ──> Worker guards ──> OpenRouter ──> validate ──> browser ──> sheet
@@ -56,7 +56,7 @@ browser ──> POST /api/analyze ──> Worker guards ──> OpenRouter ─�
 - Model output is treated as untrusted: enum values are coerced, durations clamped, duplicates removed, and names that do not appear in the typed text are dropped.
 - Typed text falls back to the offline parser when AI fails. Photos never fall back silently; you get a clear message instead.
 
-## ⚙️ Configuration
+## Configuration
 
 Copy `.env.example` to `.env` and fill in your key. Create one at [openrouter.ai/keys](https://openrouter.ai/keys). `.env` is git-ignored and `.dev.vars` works too. The Vite plugin loads it into the Worker during `npm run dev`.
 
@@ -68,7 +68,7 @@ Copy `.env.example` to `.env` and fill in your key. Create one at [openrouter.ai
 
 Pinned free models can be rate limited upstream. If you set `OPENROUTER_MODELS`, end the list with `openrouter/free` so there is always a fallback. Without a key the endpoint answers `503`, typed text still works through the offline parser, and photo analysis shows a friendly message.
 
-## 🧰 Scripts
+## Scripts
 
 | Script              | Purpose                                          |
 | ------------------- | ------------------------------------------------ |
@@ -82,7 +82,7 @@ Pinned free models can be rate limited upstream. If you set `OPENROUTER_MODELS`,
 
 `npm run test:live` sends real prescriptions (text and photos in three languages, plus a prompt-injection and a no-medication case) to each model in `LIVE_MODELS` and reports mismatches. Free models are rate limited, so it pauses between calls (`LIVE_PAUSE_MS`).
 
-## 🗂️ Project structure
+## Project structure
 
 ```text
 src/
@@ -112,7 +112,7 @@ Locale files live in `src/i18n/locales/`. `en.json` is the source of truth and i
 3. Add words for it to `src/services/analysis/lexicon.ts` so the offline parser understands the language.
 4. Run `npm test`. A test fails if any locale has missing or extra keys.
 
-## ☁️ Deploying to Cloudflare
+## Deploying to Cloudflare
 
 Patimed deploys as a Cloudflare Worker that serves the built files as static assets and handles `/api/analyze`. The Worker configuration lives in `vite.config.ts` (the `cloudflare()` plugin options), so the repository contains no `wrangler.jsonc`. Wrangler files are git-ignored on purpose, which keeps account-specific settings out of the public repo.
 
@@ -131,14 +131,14 @@ With Workers Builds (Git integration), use:
 
 Then add `OPENROUTER_API_KEY` as a secret in the Worker's settings. Wrangler picks up the configuration generated during `vite build`. To use your own domain or bindings, create a local `wrangler.jsonc` (ignored by git); the plugin merges it with the settings in `vite.config.ts`.
 
-## 🔒 Privacy
+## Privacy
 
 Sheet data stays in your browser. When you use AI analysis, the text or photo you submit is sent through the Worker to OpenRouter and the free model provider it selects; free providers may log prompts. Do not submit personal details you do not want shared. Photos are downscaled in the browser first and nothing is stored on the server.
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
 
-## 📄 License
+## License
 
 [MIT](LICENSE)
